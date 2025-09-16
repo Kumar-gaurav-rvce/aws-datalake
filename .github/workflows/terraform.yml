@@ -1,0 +1,48 @@
+name: Terraform CI
+
+on:
+  push:
+    paths:
+      - 'infra/terraform/**'
+      - 'lambda/**'
+      - 'glue/**'
+  workflow_dispatch:
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    env:
+      TF_ROOT: infra/terraform
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python (for aws cli v2 using pip if needed)
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install zip & AWS CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zip unzip
+          pip install awscli
+
+      - name: Package lambda
+        run: |
+          bash scripts/package_lambda.sh
+
+      - name: Terraform Init
+        working-directory: ${{ env.TF_ROOT }}
+        run: terraform init
+
+      - name: Terraform Format Check
+        working-directory: ${{ env.TF_ROOT }}
+        run: terraform fmt -check
+
+      - name: Terraform Validate
+        working-directory: ${{ env.TF_ROOT }}
+        run: terraform validate
+
+      - name: Terraform Plan
+        working-directory: ${{ env.TF_ROOT }}
+        run: terraform plan -out plan.tfplan

@@ -1,0 +1,10 @@
+*.pyc
+__pycache__/
+.terraform/
+terraform.tfstate
+terraform.tfstate.*
+*.log
+.idea/
+.vscode/
+*.ipynb_checkpoints
+.DS_Store

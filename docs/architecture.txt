@@ -1,0 +1,9 @@
+Architecture (textual):
+
+Client / Sample uploader
+    -> Lambda ingestion (optional)
+    -> S3 Bucket: my-project-<unique>/raw/  (versioned, encrypted)
+Glue Crawler -> Glue Data Catalog (database: data_lake_db)
+Glue Job (PySpark) reads from raw -> cleans -> writes Parquet to processed/ partitioned by year/month/day
+Athena queries processed/ (external table) for analytics
+CloudWatch monitors logs and Glue job metrics
