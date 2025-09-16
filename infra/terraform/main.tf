@@ -54,6 +54,10 @@ resource "aws_s3_bucket" "data_lake" {
     Name    = "${var.project_name}"
     Project = var.project_name
   }
+
+    lifecycle {
+    prevent_destroy = true
+  }
 }
 
 resource "aws_s3_bucket_public_access_block" "block" {

@@ -1,6 +1,6 @@
-# NYC Taxi S3 Data Lake (Portfolio Project)
+# NYC Taxi S3 Data Lake 
 
-This repository implements a portfolio-ready serverless S3 Data Lake using the NYC Yellow Taxi sample dataset.
+This repository implements a serverless S3 Data Lake using the NYC Yellow Taxi sample dataset.
 
 ## What it contains
 - Terraform infra to create an encrypted, versioned S3 bucket, KMS key, and IAM roles.
